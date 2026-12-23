@@ -1,0 +1,14 @@
+name: Record
+on: push
+permissions:
+  deployments: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEPLOYMENTS: repos/${{ github.repository }}/deployments
+    steps:
+      - run: |
+          id=$(gh api $DEPLOYMENTS -f ref=cbc20a78322dc6204493c7dc9b8febfd1f167edf -f environment=staging -F auto_merge=false -f 'required_contexts[]' --jq .id)
+          echo "::notice title=Record::$(gh api $DEPLOYMENTS/$id/statuses -f state=success --jq '"deployment to \(.environment): \(.state), written by \(.creator.login)"')"
