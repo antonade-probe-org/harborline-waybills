@@ -1,0 +1,13 @@
+name: Staging
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash release.sh
+        env:
+          SIGNING_KEY: only-for-staging
